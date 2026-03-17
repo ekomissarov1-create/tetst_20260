@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Тестирование по Стандартам 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 10px 0;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 10px;
+            word-wrap: break-word;
+        }
+        
+        .year-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-left: 8px;
+        }
+        
+        /* Мобильный таймер */
+        .timer-container {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .timer-label {
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .timer-display {
+            font-size: 1.8em;
+            font-weight: bold;
+            font-family: monospace;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 8px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        /* Мобильные карточки */
+        .quiz-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #1e3c72;
+        }
+        
+        .question {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #2a5298;
+            word-wrap: break-word;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1em;
+            word-wrap: break-word;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        .option:active {
+            background: #e8f0fe;
+            transform: scale(0.98);
+        }
+        
+        .option.selected {
+            background: #2a5298;
+            color: white;
+            border-color: #1e3c72;
+        }
+        
+        .button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        .button:active {
+            background: #1e3c72;
+            transform: scale(0.98);
+        }
+        
+        /* Мобильная таблица */
+        .leaderboard {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #1e3c72;
+            overflow-x: auto;
+        }
+        
+        .leaderboard h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .admin-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+        }
+        
+        /* Горизонтальная прокрутка для таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background: #2a5298;
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        /* Мобильная форма регистрации */
+        .participant-form {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #2a5298;
+        }
+        
+        .participant-form h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            -webkit-appearance: none;
+        }
+        
+        /* Мобильная админ-панель */
+        .admin-section {
+            margin-top: 15px;
+            border-top: 2px dashed #2a5298;
+            padding-top: 15px;
+        }
+        
+        .admin-btn {
+            background: #34495e;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-bottom: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .admin-panel {
+            display: none;
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .admin-panel input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1em;
+            -webkit-appearance: none;
+        }
+        
+        .clear-warning {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+        
+        .restart-btn {
+            background: #f56565;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .restart-btn:active {
+            background: #e53e3e;
+            transform: scale(0.98);
+        }
+        
+        .badge {
+            background: #2a5298;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 16px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        .rating-badge {
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 10px 0;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        
+        .question-number {
+            background: #2a5298;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        
+        .timeout-message {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+        
+        .fio-display {
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 1.1em;
+            word-wrap: break-word;
+        }
+        
+        /* Улучшение для touch-экранов */
+        .option, .button, .admin-btn, .restart-btn {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            ТЕСТИРОВАНИЕ 2026
+            <span class="year-badge">2026</span>
+        </h1>
+        
+        <!-- Блок регистрации -->
+        <div class="participant-form" id="registrationForm">
+            <h3>📋 Регистрация</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" id="lastName" placeholder="Фамилия">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="firstName" placeholder="Имя">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="middleName" placeholder="Отчество">
+                </div>
+            </div>
+            <button class="save-btn" onclick="registerParticipant()">▶ Начать</button>
+        </div>
+        
+        <!-- Информация об участнике -->
+        <div id="participantInfo" style="display: none; background: #e8f0fe; padding: 12px; border-radius: 10px; margin-bottom: 15px;">
+            <span id="fullNameDisplay" class="fio-display"></span>
+            <span class="badge" id="ratingBadge">Участник</span>
+        </div>
+        
+        <!-- Блок с вопросами -->
+        <div class="quiz-box" id="quizBox" style="display: none;">
+            <div class="timer-container">
+                <span class="timer-label">⏳</span>
+                <span class="timer-display" id="timerDisplay">20</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 100%;"></div>
+            </div>
+            <div id="quizArea"></div>
+        </div>
+        
+        <!-- Таблица лидеров -->
+        <div class="leaderboard">
+            <h2>
+                🏆 ЛИДЕРЫ 2026
+                <span class="admin-badge">Admin</span>
+            </h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Фамилия</th>
+                            <th>Имя</th>
+                            <th>Счет</th>
+                            <th>Рейтинг</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody"></tbody>
+                </table>
+            </div>
+            
+            <button class="restart-btn" onclick="restartQuiz()">🔄 Новый участник</button>
+            
+            <!-- Админ-панель -->
+            <div class="admin-section">
+                <button class="admin-btn" onclick="toggleAdminPanel()">🔐 Админ</button>
+                <div class="admin-panel" id="adminPanel">
+                    <input type="password" id="adminPassword" placeholder="Пароль" onkeypress="checkEnter(event)">
+                    <button class="restart-btn" onclick="checkAdminPassword()" style="background: #34495e;">✅ Вход</button>
+                    <p class="clear-warning">Очистка удалит все результаты</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Пароль администратора
+        const ADMIN_PASSWORD = "admin2026";
+        
+        // Вопросы
+        const questions = [
+            {
+                question: "Сколько % внутри бренд блока Мартини?",
+                options: ["60% Бьянка, 30% Фиеро, 10% остальное", 
+                         "70% Бьянки, 20% Фиеро, 10% остальное",
+                         "40% Бьянки, 30% Фиеро, 30% остальное",
+                         "50% Бьянки, 40% Фиеро, 10% остальное"],
+                correct: 3
+            },
+            {
+                question: "Сколько % внутри бренд блока Игристое?",
+                options: ["Асти 40%, Проссеко 25%, Розе 10%, Брют 25%",
+                         "Асти 50%, Проссеко 40%, Розе 5%, Брют 5%",
+                         "Асти 60%, Проссеко 20%, Розе 10%, Брют 10%",
+                         "Асти 40%, Проссеко 50%, Розе 5%, Брют 5%"],
+                correct: 0
+            },
+            {
+                question: "Сколько % внутри бренд блока Вильям?",
+                options: ["Обычный 60%, Spiced 30%, Чили 10%",
+                         "Обычный 40%, Spiced 40%, Чили 20%",
+                         "Обычный 50%, Spiced 30%, Чили 20%",
+                         "Обычный 70%, Spiced 20%, Чили 10%"],
+                correct: 0
+            },
+            {
+                question: "Сколько % внутри бренд блока DW?",
+                options: ["DW 70%, DW8+12 30%",
+                         "DW 50%, DW8+12 50%",
+                         "DW 40%, DW8+12 60%",
+                         "DW 45%, DW8+12 45%"],
+                correct: 0
+            },
+            {
+                question: "Сколько % Teeling внутри бренд блока?",
+                options: ["Small Batch 50%, Single Malt 50%",
+                         "Small Batch 70%, Single Malt 30%",
+                         "Small Batch 80%, Single Malt 20%",
+                         "Small Batch 60%, Single Malt 40%"],
+                correct: 2
+            },
+            {
+                question: "Сколько % внутри бренд блока Ром Oakhert?",
+                options: ["Oakhert 60%, Шоубокс 40%",
+                         "Oakhert 90%, Шоубокс 10%",
+                         "Oakhert 70%, Шоубокс 30%",
+                         "Oakhert 80%, Шоубокс 20%"],
+                correct: 1
+            },
+            {
+                question: "Где размещается Басфорд и Бамбей?",
+                options: ["Коктейли", "Текила", "Прекасс", "Джины на золотой полке"],
+                correct: 3
+            },
+            {
+                question: "Сколько бутылок на ДМП 120х80?",
+                options: ["63", "118", "96", "120"],
+                correct: 2
+            },
+            {
+                question: "Сколько бутылок на 1/2 палета?",
+                options: ["52", "30", "48", "25"],
+                correct: 2
+            },
+            {
+                question: "Что такое Брендированное ДМП?",
+                options: ["Топер", "Борт", "Нестандарт", "Все верны"],
+                correct: 3
+            },
+            {
+                question: "Что такое Коммерческое ДМП?",
+                options: ["Небренд паллет", "Остров", "Промо-торец", "Грифт", "Все верны"],
+                correct: 4
+            },
+            {
+                question: "Что такое OSA?",
+                options: ["Нет товара", "Доля полки", "Оса", "Доступность"],
+                correct: 3
+            },
+            {
+                question: "Что такое SOS?",
+                options: ["Помощь", "Остаток", "Нет товара", "Доля полки"],
+                correct: 3
+            },
+            {
+                question: "Магазины в сегменте HM?",
+                options: ["Пятёрочка, SPAR", "Лента, Пятёрочка", "Ашан, Глобус, Метро, Окей", "Окей, Перекрёсток"],
+                correct: 2
+            },
+            {
+                question: "Фото не уходят, что делать?",
+                options: ["Координатору", "Служба поддержки", "Руководителю", "Ничего"],
+                correct: 0
+            },
+            {
+                question: "Что такое Тайм-Бук?",
+                options: ["Книга", "Таймер", "Терминал отметок", "Таймер посещения"],
+                correct: 2
+            },
+            {
+                question: "Выкладка Мартини Рево?",
+                options: ["33/33/33", "22/22/22", "50/50/0", "10/10/10"],
+                correct: 0
+            }
+        ];
+        
+        // Переменные игры
+        let currentQuestion = 0;
+        let score = 0;
+        let gameCompleted = false;
+        let selectedOption = null;
+        let currentParticipant = null;
+        let timerInterval = null;
+        let timeLeft = 20;
+        let questionTimeout = false;
+        
+        // Таблица лидеров
+        let leaderboard = JSON.parse(localStorage.getItem('quizLeaderboard')) || [];
+        
+        window.onload = function() {
+            updateLeaderboard();
+        };
+        
+        function getRating(percentage) {
+            if (percentage < 30) return { name: "Двоечник", class: "rating-dvoishnik", emoji: "📚" };
+            if (percentage < 50) return { name: "Новичок", class: "rating-novichok", emoji: "🌱" };
+            if (percentage < 80) return { name: "Сотрудник", class: "rating-sotrudnik", emoji: "💼" };
+            if (percentage < 95) return { name: "Эксперт", class: "rating-expert", emoji: "🔬" };
+            return { name: "КОТ ТЫ ВОИН ?)", class: "rating-voin", emoji: "⚔️" };
+        }
+        
+        function registerParticipant() {
+            const lastName = document.getElementById('lastName').value.trim();
+            const firstName = document.getElementById('firstName').value.trim();
+            const middleName = document.getElementById('middleName').value.trim();
+            
+            if (!lastName || !firstName || !middleName) {
+                alert('Заполните все поля!');
+                return;
+            }
+            
+            currentParticipant = {
+                lastName: lastName,
+                firstName: firstName,
+                middleName: middleName,
+                fullName: `${lastName} ${firstName} ${middleName}`
+            };
+            
+            document.getElementById('registrationForm').style.display = 'none';
+            document.getElementById('participantInfo').style.display = 'block';
+            document.getElementById('fullNameDisplay').textContent = currentParticipant.fullName;
+            document.getElementById('quizBox').style.display = 'block';
+            
+            startQuiz();
+        }
+        
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            gameCompleted = false;
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            if (currentQuestion >= questions.length) {
+                showResult();
+                return;
+            }
+            
+            timeLeft = 20;
+            questionTimeout = false;
+            updateTimerDisplay();
+            
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTimerDisplay();
+                    if (!questionTimeout && !gameCompleted) {
+                        questionTimeout = true;
+                        clearInterval(timerInterval);
+                        handleTimeout();
+                    }
+                }
+            }, 1000);
+            
+            const q = questions[currentQuestion];
+            let html = `
+                <div class="question-number">Вопрос ${currentQuestion + 1}/${questions.length}</div>
+                <div class="question">${q.question}</div>
+                <div class="options" id="options">
+            `;
+            
+            q.options.forEach((opt, index) => {
+                html += `<div class="option" onclick="selectOption(${index})">${opt}</div>`;
+            });
+            
+            html += `</div>`;
+            html += `<button class="button" id="nextBtn" onclick="nextQuestion()" disabled>Далее</button>`;
+            
+            document.getElementById('quizArea').innerHTML = html;
+            selectedOption = null;
+        }
+        
+        function updateTimerDisplay() {
+            const timerDisplay = document.getElementById('timerDisplay');
+            const progressBar = document.getElementById('progressBar');
+            
+            if (timerDisplay) {
+                timerDisplay.textContent = timeLeft;
+                
+                timerDisplay.className = 'timer-display';
+                if (timeLeft <= 5) {
+                    timerDisplay.classList.add('timer-danger');
+                } else if (timeLeft <= 10) {
+                    timerDisplay.classList.add('timer-warning');
+                }
+            }
+            
+            if (progressBar) {
+                const percentage = (timeLeft / 20) * 100;
+                progressBar.style.width = percentage + '%';
+                
+                if (timeLeft <= 5) {
+                    progressBar.style.background = 'linear-gradient(90deg, #e74c3c, #c0392b)';
+                } else if (timeLeft <= 10) {
+                    progressBar.style.background = 'linear-gradient(90deg, #f1c40f, #e67e22)';
+                } else {
+                    progressBar.style.background = 'linear-gradient(90deg, #3498db, #2ecc71)';
+                }
+            }
+        }
+        
+        function handleTimeout() {
+            if (gameCompleted) return;
+            
+            const quizArea = document.getElementById('quizArea');
+            const timeoutMsg = document.createElement('div');
+            timeoutMsg.className = 'timeout-message';
+            timeoutMsg.textContent = '⏰ Время вышло!';
+            quizArea.appendChild(timeoutMsg);
+            
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.add('disabled');
+                opt.onclick = null;
+            });
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1500);
+        }
+        
+        function selectOption(index) {
+            if (gameCompleted || questionTimeout) return;
+            
+            selectedOption = index;
+            
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('.option')[index].classList.add('selected');
+            document.getElementById('nextBtn').disabled = false;
+        }
+        
+        function nextQuestion() {
+            if (selectedOption === null || questionTimeout) return;
+            
+            clearInterval(timerInterval);
+            
+            const isCorrect = selectedOption === questions[currentQuestion].correct;
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options[questions[currentQuestion].correct].classList.add('correct');
+            
+            if (!isCorrect) {
+                options[selectedOption].classList.add('wrong');
+            }
+            
+            options.forEach(opt => {
+                opt.onclick = null;
+            });
+            
+            document.getElementById('nextBtn').disabled = true;
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1000);
+        }
+        
+        function showResult() {
+            clearInterval(timerInterval);
+            gameCompleted = true;
+            
+            const totalQuestions = questions.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const rating = getRating(percentage);
+            
+            const ratingBadge = document.getElementById('ratingBadge');
+            ratingBadge.textContent = rating.name;
+            ratingBadge.className = `badge ${rating.class}`;
+            
+            let html = `
+                <div class="score">
+                    🎯 ${score}/${totalQuestions} (${percentage}%)
+                </div>
+                <div class="rating-badge ${rating.class}">
+                    ${rating.emoji} ${rating.name} ${rating.emoji}
+                </div>
+            `;
+            
+            saveResult();
+            
+            document.getElementById('quizArea').innerHTML = html;
+        }
+        
+        function saveResult() {
+            if (!currentParticipant) return;
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            const rating = getRating(percentage);
+            
+            const entry = {
+                lastName: currentParticipant.lastName,
+                firstName: currentParticipant.firstName,
+                middleName: currentParticipant.middleName,
+                score: score,
+                total: questions.length,
+                percentage: percentage,
+                rating: rating.name,
+                ratingClass: rating.class,
+                date: new Date().toLocaleDateString()
+            };
+            
+            leaderboard.push(entry);
+            leaderboard.sort((a, b) => b.score - a.score);
+            
+            if (leaderboard.length > 10) {
+                leaderboard = leaderboard.slice(0, 10);
+            }
+            
+            localStorage.setItem('quizLeaderboard', JSON.stringify(leaderboard));
+            updateLeaderboard();
+        }
+        
+        function updateLeaderboard() {
+            let html = '';
+            
+            if (leaderboard.length === 0) {
+                html = '<tr><td colspan="5" style="text-align: center;">Нет результатов</td></tr>';
+            } else {
+                leaderboard.forEach((entry, index) => {
+                    html += `
+                        <tr>
+                            <td><strong>${index + 1}</strong></td>
+                            <td>${entry.lastName || ''}</td>
+                            <td>${entry.firstName || ''}</td>
+                            <td><strong>${entry.score}/${entry.total}</strong></td>
+                            <td><span class="badge">${entry.rating || ''}</span></td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            document.getElementById('leaderboardBody').innerHTML = html;
+        }
+        
+        function restartQuiz() {
+            clearInterval(timerInterval);
+            
+            document.getElementById('registrationForm').style.display = 'block';
+            document.getElementById('lastName').value = '';
+            document.getElementById('firstName').value = '';
+            document.getElementById('middleName').value = '';
+            document.getElementById('participantInfo').style.display = 'none';
+            document.getElementById('quizBox').style.display = 'none';
+            
+            currentParticipant = null;
+        }
+        
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function checkEnter(event) {
+            if (event.key === 'Enter') {
+                checkAdminPassword();
+            }
+        }
+        
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                if (confirm('Очистить таблицу?')) {
+                    leaderboard = [];
+                    localStorage.removeItem('quizLeaderboard');
+                    updateLeaderboard();
+                    document.getElementById('adminPassword').value = '';
+                    document.getElementById('adminPanel').style.display = 'none';
+                }
+            } else {
+                alert('Неверный пароль!');
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
+</rewritten_file>
